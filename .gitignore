@@ -12,7 +12,7 @@ node_modules/
 M1 files/
 fm1base/build/
 fm1base/web/words/
-emu/
+/emu/
 
 # The development environment, and a first draft of an engine of our own that is not used (README.md)
 .claude/

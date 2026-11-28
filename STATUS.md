@@ -1,5 +1,7 @@
 # Status (2026-11-27)
 
+**2026-11-28:** release 0.2 (docs/RELEASE-0.2.md) includes the combinations, run with the real data and on an FM-1. The text below was written before that.
+
 Release 0.1 plays the 100 programs, the 4 drum kits and the effects (docs/RELEASE-0.1.md). Since then: **combinations** (docs/M1_COMBINATIONS.md),
 built and tested without Korg data and without an FM-1.
 

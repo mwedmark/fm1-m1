@@ -4,9 +4,9 @@ name = "M1"
 id_prefix = "FM-1_61"
 usb_manufacturer = "fm1-m1"
 usb_product = "M1 FM-1"
-# the app in [0x4000, 0x34000) (192 KB: the image is ~148 KB), the data area from 0x34000, as large as possible for samples. The sound bank (FM1B) is in the resource region
-# 0x34000 .. 0xDE000, 696 320 B (app.h APP_RES_BASE), the panel's calibration in 0xDE000..0xDFFFF, the settings in 0xFC000
-data_lo = 0x34000
+# the app in [0x4000, 0x33000) (188 KB: the image is ~168 KB), the data area from 0x33000, as large as possible for samples. The sound bank (FM1B) is in the resource region
+# 0x33000 .. 0xDE000, 700 416 B (app.h APP_RES_BASE), the panel's calibration in 0xDE000..0xDFFFF, the settings in 0xFC000
+data_lo = 0x33000
 # the user's own bank (never Korg's data in the repo or in a published build): optional at build time
 resources = "../roms/out/m1.fm1b"
 resources_what = "M1 data"

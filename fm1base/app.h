@@ -13,9 +13,9 @@
 enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_NOBJ };
 #define APP_STORE_MAP {0xFC000u, 0xDE000u}
 
-/* the sound bank (FM1B) as a resource region: a 32-byte header and the bank in 170 sectors from 0x34000 to 0xDE000 (696 288 B bank) */
-#define APP_RES_BASE 0x34000u
-#define APP_RES_SECTORS 170u
+/* the sound bank (FM1B) as a resource region: a 32-byte header and the bank in 171 sectors from 0x33000 to 0xDE000 (700 384 B bank) */
+#define APP_RES_BASE 0x33000u
+#define APP_RES_SECTORS 171u
 #define APP_RESTART 1
 #define APP_BACKUP_OBJS {OBJ_SETTINGS}
 #define APP_BACKUP_MAGIC 0x3130314Du            /* "M101" */

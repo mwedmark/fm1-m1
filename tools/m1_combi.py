@@ -4,8 +4,8 @@
   python -I tools/m1_combi.py roms/gen/m1_patches.json roms/out/m1.fm1b [--out roms/out/m1.fm1b]
 
 The input is the JSON that tools/m1_syx.py writes (the dump's "combinations"); the bank is the finished bank, normally with the effect table
-(tools/m1_fxtable.py) at the end. Run this last, or in any order: if the bank ends in an effect table "M1FX" the combination table is put in
-front of it, so that fm1base/m1_fx2.c still finds its own table at the very end. The FM1B reader ignores everything after the bank's sections.
+(tools/m1_fxtable.py) at the end. Run this before the Global page table is appended (tools/m1_pages.py --append, which must stay last): if the bank ends
+in an effect table "M1FX" the combination table is put in front of it, so that fm1base/m1_fx2.c still finds its own table at the end. The FM1B reader ignores everything after the bank's sections.
 
 Table "M1CB", variable length, little-endian:
     u16 offset[count]            from the start of the table to each record
@@ -85,6 +85,8 @@ def fx_table_start(bank):
 
 
 def add_table(bank, table):
+    if bank[-4:] == b"M1PG":
+        sys.exit("the bank ends in the Global page table: add the combinations first, then tools/m1_pages.py --append")
     if bank[-4:] == MAGIC:
         sys.exit("the bank already has a combination table")
     start = fx_table_start(bank)

@@ -23,8 +23,9 @@ volume (CC 7) and pan (CC 10), so a combination is **routing and set-up, not a n
 
 ## On the FM-1
 
-- **PLAY** switches PROGRAM ↔ COMBINATION mode (the M1's PROG and COMBI). SEQ is kept free for a sequencer.
-- **PRESET** steps through the combinations; the screen shows `C01` and the name. A MIDI program change selects a combination too.
+- **PLAY** (COMBI) enters COMBINATION mode, and again on its play page goes back to PROGRAM mode; **HOME** (PROG) goes back too. Buttons act when released. From Setup or Global, PLAY only returns to the combination. SEQ is kept free for a sequencer.
+- Global's Key Transpose, Local and MIDI filters (program change, controllers) apply in COMBINATION mode too. Transpose comes before the timbres' key ranges.
+- **PRESET** steps through the combinations; the LCD shows `COMBI I00 Name` (numbered I00..I99 as the programs; I12 is what the tables here call C13). A MIDI program change selects a combination too.
 - Outside notes while a combination is active: channel 10 is still the drum kits; other channels go through the timbres. Controllers 7 and 10 are
   ignored (they are the combination's own), the wheel, pedal, sends and all-notes-off go to the timbres' channels; pitch bend too.
 - Not saved yet: the mode and the selected number are not stored; the device starts in program mode.

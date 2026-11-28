@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// M1-emulatorns egen del av sidan (efter fm1-d50 web/emu/app.js): "Load M1 data", din egen m1.fm1b (README.md) läst i den här
-// webbläsaren och skriven in i emulatorns dataområde som resursregionen håller den (fm1-base device/res.c: "RES1", längd och CRC-32,
-// postens egen CRC; sedan banken vid APP_RES_BASE + 32). Dataområdet sparas i webbläsarens IndexedDB (fm1-base:s "data"-del).
-// Inget laddas upp: sidan har ingen Korg-data, och utan banken visar firmware NO M1 DATA.
+// The M1 emulator's own part of the page (after fm1-d50 web/emu/app.js): "Load M1 data", your own m1.fm1b (INSTALL.md) read in this
+// browser and written into the emulator's data area the way the resource region holds it (fm1-base device/res.c: "RES1", length and
+// CRC-32, the record's own CRC; then the bank at APP_RES_BASE + 32). The data area is kept in the browser's IndexedDB (fm1-base's
+// "data" part). Nothing is uploaded: the page has no Korg data, and without the bank the firmware shows NO M1 DATA.
 import * as data from "./parts/data.js";
 
 const ID = "m1";                          // fm1.toml:s name med gemener: data-delens nyckel
-const RES_BASE = 0x34000;                // app.h APP_RES_BASE
-const RES_BYTES = 170 * 4096;             // app.h APP_RES_SECTORS
+const RES_BASE = 0x33000;                // app.h APP_RES_BASE
+const RES_BYTES = 171 * 4096;             // app.h APP_RES_SECTORS
 const RES_MAGIC = 0x31534552;             // "RES1"
 
 function crc32(u8) {                      // zlib's
@@ -22,7 +22,7 @@ function crc32(u8) {                      // zlib's
 async function load(file, say) {
   const payload = new Uint8Array(await file.arrayBuffer());
   if (payload.length < 16 || String.fromCharCode(...payload.subarray(0, 4)) !== "FM1B") {
-    say(`${file.name} is not an M1 bank (FM1B): README.md, "Från dump till bank".`);
+    say(`${file.name} is not an M1 bank (FM1B): see INSTALL.md.`);
     return;
   }
   if (32 + payload.length > RES_BYTES) {
@@ -65,7 +65,7 @@ export function attach(ctx) {
   button.type = "button";
   button.id = "m1-load";
   button.textContent = "Load M1 data";
-  button.title = "Your own m1.fm1b (README.md): read and kept in this browser, never uploaded";
+  button.title = "Your own m1.fm1b (INSTALL.md): read and kept in this browser, never uploaded";
   button.addEventListener("click", () => input.click());
   input.addEventListener("change", () => {
     const f = input.files && input.files[0];

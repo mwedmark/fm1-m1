@@ -67,8 +67,8 @@ python3 tools/build.py ../fm1-m1/fm1base --host
 
 ## Att kontrollera först (inte gjort)
 
-1. **Bygg för enheten** och mät imagen mot 192 KB-luckan (`[0x4000, 0x34000)`; imagen var ~148 KB före arbetet). Nytt: `m1_lcd.h` (~1 KB font + kod), `m1_pages.h`, `m1_keys.h`,
-   motorfunktionen. `data_lo` i `fm1.toml` kan behöva justeras om det inte ryms.
+1. **Enhetsbygget är mätt (2026-11-27):** imagen är 172 096 B. Banken med sidtabellen (697 945 B) rymdes inte i 696 288 B, utan att bygget varnade, så
+   `data_lo` flyttades till 0x33000: imagen får vara högst 188 348 B (16 252 B kvar) och banken 700 384 B (2 439 B kvar). Installerad på FM-1: `tools/m1_measure.py` gav 0 missade ljudblock och 0 tappade toner, och SELECT bläddrar mellan Global-sidorna.
 2. **Lyssna på Master Tune och Transpose** med riktig bank, och kontrollera att Local OFF och filtren beter sig.
 3. **Att modulens CGROM verkligen är A00** vilar bara på fotona. Jämför ett par tecken på en riktig M1 (gemena, `\`, `~`).
 4. **LCD-modellen som 80 linjära tecken** är en gissning (OS:et skriver rad 1 och rad 2 i en följd utan adressbyte).

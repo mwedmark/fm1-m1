@@ -22,7 +22,7 @@ Keep the dumps outside the repository, or in `roms/`, which `.gitignore` should 
 
 ### Room for samples, maxed out
 
-`data_lo = 0x34000`: the app gets [0x4000, 0x34000), 192 KB (the image is 148 KB). The bank gets 0x34000..0xDE000, **696 288 B**
+`data_lo = 0x33000`: the app gets [0x4000, 0x33000), 188 KB (the image may be at most 188 348 B and is 172 096 B). The bank gets 0x33000..0xDE000, **700 384 B** (samples packed to 696 288 B, then the Global pages)
 (fm1-d50 has 589 792). What is left to gain:
 
 - Lower `data_lo` further when the app is finished and its size is known (every 4 KB sector goes to samples).
@@ -155,7 +155,7 @@ The bank contains Korg's samples from your dump: it does not belong in git or on
   `roms/out/m1.fm1b` with "Load M1 data". It is saved in the browser.
 - **fm1-emu** (the device's own binary, `m1.fwsc`): the emulator's files (MIT) are copied from `../fm1-d50/emu` to `emu/` (ignored),
   with `m1.fwsc`, `m1.flash` and `m1.script`. The overlay is made with
-  `node ../fm1-sf2/make_flash_overlay.js fm1base/build/m1-res.bin emu/m1.flash 0x34000`. Serve `emu/` and open
+  `node ../fm1-sf2/make_flash_overlay.js fm1base/build/m1-res.bin emu/m1.flash 0x33000`. Serve `emu/` and open
   `index_tap.html?fw=m1&flash=m1.flash&mhz=360&script=m1.script`.
 
 In fm1-emu the firmware starts and binds the packed bank. The page's "load" is the computer's load for the emulation, not the firmware's load.

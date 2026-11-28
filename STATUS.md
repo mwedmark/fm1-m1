@@ -23,8 +23,8 @@ built and tested without Korg data and without an FM-1.
 
 ## Next, in order
 
-1. Combinations: save the mode and number; the combination's own effects; per-channel detune (RPN 1 in the engine); check pan scale and INST on a real dump.
-2. Bank room: the combination table (a few KB) has to come out of the samples; settle `--flash` once the real size is known.
+1. Combinations: save the mode and number; the combination's own effects; per-channel detune (RPN 1 in the engine); check INST (the pan values follow the manual; outputs 3/4's own pans are not stored).
+2. Bank room: settled 2026-11-28 (`pack_bank.js --flash 689652`, the real table is 4 628 B). All 100 real combinations select in the host simulator; listen to the bank with 100 instead of 107 lossless sounds.
 3. **Sequencer: an open question.** The M1 has an 8-track sequencer (from memory: 8 tracks, 10 songs, about 7 700 notes; the manual has the figures)
    that the 0.1 release does not have. The FM-1 already has USB-MIDI to a computer's DAW, so the value is mainly a standalone use. Decide whether it is
    wanted, and if so what: play back a Standard MIDI File from the device's storage, record on the panel, or a copy of the M1's own screens.

@@ -87,7 +87,7 @@ node tools\fm1b_make_bank.js bfp8 32000 roms\gen\m1.sf2 roms\gen\m1_bfp8.fm1b
 ```
 
 ```powershell
-node ..\fm1-sf2\pack_bank.js roms\gen\m1_bfp8.fm1b roms\out\m1.fm1b --kbit 64 --flash 696288 --keep "<sounds with a short loop and an early loop start, see docs/M1_PROGRAMS.md>"
+node ..\fm1-sf2\pack_bank.js roms\gen\m1_bfp8.fm1b roms\gen\m1_packed.fm1b --kbit 64 --flash 689652 --keep "$(python -I tools\m1_keep.py roms\gen\m1_bfp8.fm1b)"
 ```
 
 ```powershell
@@ -98,7 +98,8 @@ python -I tools/m1_fxtable.py roms\gen\m1_patches.json roms\gen\m1_packed.fm1b r
 python -I tools/m1_combi.py roms\gen\m1_patches.json roms\out\m1.fm1b
 ```
 
-The last step is optional: it adds the combinations (a few KB, lower `pack_bank.js --flash` by the size it prints). Without it PLAY says `NO COMBI DATA`.
+`--flash 689652` is the region's 696 288 B less the effect table (2 008 B) and the factory combinations' table (4 628 B).
+The last step is optional: it adds the combinations. Without it PLAY says `NO COMBI DATA`.
 
 `tools/fm1b_make_bank.js` is fm1-sf2's `make_bank.js` with the M1's velocity in the modulation record (44 bytes); it reads the
 converter from `../fm1-sf2/index.html` and changes it in memory, so fm1-sf2 is untouched. The engine in `engine/` reads the fields.

@@ -7,7 +7,7 @@
  * (the panel's keys reach all of them).
  *
  * Not done: the combination's own effects (the last played program's effect is the one heard), the timbres' detune (the engine has no fine tuning per
- * channel), the control filter (which controllers a timbre accepts) and the output assignments. The pan value's scale (0..15) is estimated.
+ * channel), the control filter (which controllers a timbre accepts) and the effect routing (of the output assignments only the stereo position is kept).
  * See docs/M1_COMBINATIONS.md.
  *
  * The engine's queue is 32 events deep and is emptied once per audio block, so a select is applied step by step from m1_combi_service(). */
@@ -134,9 +134,15 @@ void m1_combi_leave(void)
     step = 0;
 }
 
-/* M1 level 0..99 -> CC 7 0..127; pan 0..15 (estimated: 0 left, 15 right, 7/8 the centre) -> CC 10 */
+/* M1 level 0..99 -> CC 7 0..127. The pan byte is the manual's list "A, A:B (9:1 to 1:9), B, C, C+D, D": 0 = A (left), 1..9 = 9:1..1:9 (5 is the
+ * centre), 10 = B (right), then the second bus pair 11 = C, 12 = C+D, 13 = D. Outputs 3 and 4 have pans of their own in the combination's effect
+ * settings, which are not stored; the factory's usual setting (3 left, 4 right) is assumed. Values outside the list: the centre. */
 static unsigned cc_level(unsigned lv) { return lv >= 99u ? 127u : (lv * 127u + 49u) / 99u; }
-static unsigned cc_pan(unsigned pan) { return (pan & 15u) * 127u / 15u; }
+static unsigned cc_pan(unsigned pan)
+{
+    static const uint8_t cc[16] = {0, 13, 25, 38, 51, 64, 76, 89, 102, 114, 127, 0, 64, 127, 64, 64};
+    return cc[pan & 15u];
+}
 
 void m1_combi_service(void)
 {

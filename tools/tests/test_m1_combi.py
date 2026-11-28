@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import m1_combi  # noqa: E402
 
 
-def timbre(program, level=99, transpose=0, detune=0, pan=8, kt=127, kb=0, vt=127, vb=1, channel=0, on=True):
+def timbre(program, level=99, transpose=0, detune=0, pan=5, kt=127, kb=0, vt=127, vb=1, channel=0, on=True):
     return {"program": program, "level": level, "transpose": transpose, "detune": detune, "pan": pan, "inst": False,
             "key_top": kt, "key_bottom": kb, "vel_top": vt, "vel_bottom": vb, "control_filter": 0, "on": on, "channel": channel}
 
@@ -16,7 +16,7 @@ def timbre(program, level=99, transpose=0, detune=0, pan=8, kt=127, kb=0, vt=127
 # the programs are 0 and 1 so that the same data also plays in fm1-sf2's default bank (tools/tests/make_combi_host_test.sh)
 COMBIS = [
     {"index": 0, "name": "Single One", "type": "single", "timbres": [timbre(0), timbre(1, on=False)]},
-    {"index": 1, "name": "Layer Test", "type": "layer", "timbres": [timbre(0), timbre(1, level=50, transpose=12)]},
+    {"index": 1, "name": "Layer Test", "type": "layer", "timbres": [timbre(0), timbre(1, level=50, transpose=12, pan=12)]},
     {"index": 2, "name": "Split Test", "type": "split", "timbres": [timbre(0, kt=59), timbre(1, kb=60)]},
     {"index": 3, "name": "VelSw Test", "type": "vel_switch", "timbres": [timbre(0, vt=63), timbre(1, vb=64)]},
     {"index": 4, "name": "Multi Test", "type": "multi", "timbres": [timbre(0, channel=2), timbre(1, channel=5)]},

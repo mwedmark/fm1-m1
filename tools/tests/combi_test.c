@@ -50,7 +50,7 @@ int main(int argc, char **argv)
     m1_combi_note(M1_COMBI_GLOBAL, 60, 100);
     CHECK(nev == 0);
 
-    /* 1: layer, two timbres: program 0 at level 99 pan 8, program 1 at level 50 transpose +12 */
+    /* 1: layer, two timbres: program 0 at level 99 pan 5:5, program 1 at level 50 transpose +12 pan C+D */
     CHECK(m1_combi_select(1) == 0);
     settle();
     CHECK(m1_combi_active() == 1);
@@ -62,6 +62,7 @@ int main(int argc, char **argv)
             if (ev[i].kind == 'p' && ev[i].ch == 1 && ev[i].b == 1) ok1 = 1;
             if (ev[i].kind == 'c' && ev[i].ch == 1 && ev[i].a == 7) CHECK(ev[i].b == 64);   /* 50 * 127 / 99 = 64 */
             if (ev[i].kind == 'c' && ev[i].ch == 0 && ev[i].a == 7) CHECK(ev[i].b == 127);
+            if (ev[i].kind == 'c' && ev[i].a == 10) CHECK(ev[i].b == 64);                    /* 5:5 and C+D: both the centre */
         }
         CHECK(ok0 && ok1);
     }

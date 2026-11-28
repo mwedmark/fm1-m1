@@ -181,6 +181,21 @@ static void m1_lcd_prog_page(char row[2][40], uint32_t n, const char *name, int 
         row[1][i] = offs[i];
 }
 
+/* The combination page for the combination n (0..99): `COMBI I00 Name`, laid out as the Program page (our own: the OS's has not been read out) */
+static void m1_lcd_combi_page(char row[2][40], uint32_t n, const char *name)
+{
+    static const char head[] = "COMBI I";
+    uint32_t i;
+    for (i = 0; i < 40u; i++)
+        row[0][i] = row[1][i] = ' ';
+    for (i = 0; head[i]; i++)
+        row[0][i] = head[i];
+    row[0][7] = (char)('0' + n / 10 % 10);
+    row[0][8] = (char)('0' + n % 10);
+    for (i = 0; i < 10u && name && name[i]; i++)
+        row[0][10 + i] = name[i] >= 0x20 && name[i] <= 0x7E ? name[i] : ' ';
+}
+
 /* the whole display into the canvas, the top of the glass at y0 (the canvas is 240 wide); returns the glass's height. cursor: 0..79 puts the
  * underline (the eighth dot row) under that character, -1 none */
 static int32_t m1_lcd_draw(uint32_t view, uint32_t col, char row[2][40], int32_t y0, int32_t cursor)
